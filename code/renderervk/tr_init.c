@@ -2032,6 +2032,11 @@ static void RE_EndRegistration( void ) {
 #endif
 }
 
+void RE_getcgamefov( vec2_t *fov ) {
+    (*fov)[0] = tr.cgamefov[0];
+    (*fov)[1] = tr.cgamefov[1];
+}
+
 
 /*
 @@@@@@@@@@@@@@@@@@@@@
@@ -2107,6 +2112,7 @@ refexport_t *GetRefAPI ( int apiVersion, refimport_t *rimp ) {
 	re.SyncRender = RE_SyncRender;
 
 	re.GetFrustum = RE_GetFrustum;
+	re.getcgamefov = RE_getcgamefov;
 
 	return &re;
 }
